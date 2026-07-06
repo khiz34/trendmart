@@ -43,7 +43,7 @@ Route::middleware(['auth', 'role:vendor'])->group(function () {
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/shop', function () {
         return 'Shop Page - Customers Only!';
-    })->name('shop';)
+    })->name('shop');
 });
 
 Route::middleware(['auth', 'role:delivery'])->group(function () {
