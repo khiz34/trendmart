@@ -15,10 +15,21 @@ class VenderProfile extends Model
         'phone',
         'address',
         'commission_rate',
-        'status'
+        'status',
+        'cnic_number',
+        'cnic_front_path',
+        'cnic_back_path',
+        'verified_at',
+        'verified_by',
+        'rejection_reason',
+        'niche_category',
     ];
 
-    public function user ()
+    protected $casts = [
+        'verified_at' => 'datetime',
+    ];
+
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
@@ -26,5 +37,10 @@ class VenderProfile extends Model
     public function products()
     {
         return $this->hasMany(Product::class, 'vendor_id', 'user_id');
+    }
+
+    public function verifiedBy()
+    {
+        return $this->belongsTo(User::class, 'verified_by');
     }
 }
