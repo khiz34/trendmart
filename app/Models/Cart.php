@@ -28,7 +28,7 @@ class Cart extends Model
         });
     }
 
-    public fucntion itemCount()
+    public function itemCount()
     {
         return $this->items->sum('quantity');
     }

@@ -100,8 +100,7 @@ class ProductController extends Controller
         // Security check
         if ($product->vendor_id !== auth()->user()->id) {
             abort(403, 'This is not your product!');
-        }
-
+        
         $request->validate([
             'name'        => 'required|max:255',
             'description' => 'nullable',
@@ -147,4 +146,5 @@ class ProductController extends Controller
         return redirect()->route('vendor.products.index')
                          ->with('success', 'Product deleted successfully!');
     }
+}
 }
